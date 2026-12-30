@@ -135,7 +135,7 @@ Open **`http://localhost:8501`** in your browser.
 
 1. Push this repository to GitHub.
 2. Visit [share.streamlit.io](https://share.streamlit.io/) and click **Create app**.
-3. Select repository **`erum-codes-AI/HireFlow-AI`**, branch **`main`**, and main file **`app.py`** (Python **3.12** recommended).
+3. Select repository **`gitrepo`**, branch **`main`**, and main file **`app.py`** (Python **3.12** recommended).
 4. Under **Advanced settings → Secrets**, paste:
    ```toml
    GOOGLE_API_KEY = "your_google_gemini_api_key"
