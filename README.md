@@ -11,6 +11,7 @@
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
 *Automating candidate screening, resume parsing, and job matching with Generative AI.*
+
 [🌐 Live Demo](#-live-demo) • [✨ Key Features](#-key-features) • [🛠️ Tech Stack](#-tech-stack--ai-architecture) • [💻 Run Locally](#-getting-started-local-setup)
 </div>
 
