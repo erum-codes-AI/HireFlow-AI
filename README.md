@@ -145,15 +145,15 @@ Open **`http://localhost:8501`** in your browser.
 
 ## ☁️ Deploying to Streamlit Community Cloud
 
-1. Push this repository to GitHub.
+1. Fork or push this repository to your own GitHub account.
 2. Visit [share.streamlit.io](https://share.streamlit.io/) and click **Create app**.
-3. Select repository **`erum-codes-AI/HireFlow-AI`**, branch **`main`**, and main file **`app.py`** (Python **3.12** recommended).
+3. Select **your forked/cloned repository** (e.g., `your-username/HireFlow-AI`), branch **`main`**, and main file **`app.py`** (Python **3.12** recommended).
 4. Under **Advanced settings → Secrets**, paste:
    ```toml
    GOOGLE_API_KEY = "your_google_gemini_api_key"
-   SUPABASE_URL = "https://your-project-ref.supabase.co"
+   SUPABASE_URL = "[https://your-project-ref.supabase.co](https://your-project-ref.supabase.co)"
    SUPABASE_KEY = "your_supabase_api_key"
-   ```
+   
 5. Click **Deploy**.
 
 ---
