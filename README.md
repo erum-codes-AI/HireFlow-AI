@@ -1,53 +1,64 @@
 <div align="center">
 
-# HireFlow AI
+# 🚀 HireFlow AI
+### Intelligent Applicant Tracking System (ATS) & Smart Job Portal
 
-**An end-to-end AI Resume Screening & Applicant Tracking System (ATS)**
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white)
+![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=google%20gemini&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
 
-Built with **Streamlit**, **Google Gemini**, **LangChain**, and **Supabase**
-
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://hireflow-ai-project.streamlit.app/)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Supabase](https://img.shields.io/badge/Supabase-Database%20%26%20Storage-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)](https://supabase.com/)
-[![Gemini](https://img.shields.io/badge/Google%20Gemini-AI-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://ai.google.dev/)
-
+*Automating candidate screening, resume parsing, and job matching with Generative AI.*
+[🌐 Live Demo](#-live-demo) • [✨ Key Features](#-key-features) • [🛠️ Tech Stack](#-tech-stack--ai-architecture) • [💻 Run Locally](#-getting-started-local-setup)
 </div>
 
 ---
 
-## Overview
+## 📌 Project Overview
+Our AI and Data Science project, **HireFlow AI**, is an AI-powered job portal designed as an intelligent **Applicant Tracking System (ATS)** that automates candidate screening, resume parsing, and job matching.
 
-**HireFlow AI** streamlines the recruitment workflow from both sides—giving **candidates** a frictionless careers portal to match their resume against open roles, and giving **recruiters** an AI-assisted dashboard to parse, evaluate, schedule, and manage applicants in one place.
+### ❗ Problem Statement
+Traditional ATS platforms struggle when high volumes of candidates apply for each role, generating massive amounts of unstructured resume data. Manually reviewing, comparing, and shortlisting these applications demands excessive time, effort, and resources.
 
-Instead of relying on ephemeral local files, resumes are stored permanently in a **private Supabase Storage bucket (`resumes`)** and accessed securely via signed URLs.
+### 💡 Solution
+To solve this, we engineered an LLM-powered ATS built with two dedicated portals:
+
+* 🧑‍💼 **Admin (Recruiter) Portal:** Enables hiring administrators to create and manage job postings, automatically parse and evaluate incoming resumes, view structured ATS match scores and skill-gap analyses, shortlist top candidates, schedule interviews, and send automated email notifications.
+* 👩‍💻 **Candidate (Careers) Portal:** Allows job seekers to browse available openings, receive AI-driven job recommendations matched directly to their uploaded resume, and submit applications seamlessly.
 
 ---
 
-## Key Features
+## 🛠️ Tech Stack & AI Architecture
 
-| Module | File | What It Does |
+| Layer | Technologies Used | Purpose |
 | :--- | :--- | :--- |
-| **Careers Portal** | `pages/5_careers.py` | Public-facing job board where candidates browse/filter roles, upload a PDF/DOCX resume once, and get AI-sorted skill-fit estimates without creating an account. |
-| **Jobs Management** | `pages/0_Jobs_Management.py` | Create, edit, and manage open job postings backed by Supabase PostgreSQL. |
-| **Recruiter Dashboard** | `pages/1_Recruiter_Dashboard.py` | Review AI evaluations, override hiring decisions, and preview or download resumes directly from private Supabase Storage. |
-| **Interview Scheduler** | `pages/2_Interview_Scheduler.py` | Organize and manage candidate interview slots. |
-| **Email Notifications** | `pages/3_Email_Notification.py` | Send candidate status updates and interview communications. |
-| **Analytics** | `pages/4_Analytics.py` | Track pipeline metrics, applicant volumes, and screening insights. |
-| **Screening Engine** | `screen_app.py` | Core resume parsing (PyMuPDF & `python-docx`) and Gemini-powered job-description matching. |
+| 🤖 **AI & LLM Engine** | **Google Gemini**, **LangChain** | Intelligent candidate scoring, fit analysis, skill-gap evaluation & structured JSON output parsing |
+| 📄 **NLP & Parsing** | **PyMuPDF (`fitz`)**, **python-docx** | Automated text extraction from uploaded `.pdf` and `.docx` resumes |
+| 🗄️ **Backend & Database** | **Python**, **Supabase (PostgreSQL)** | Relational storage for jobs, applications, candidate profiles & interview schedules |
+| 🔐 **Cloud Storage** | **Supabase Private Storage** | Secure cloud resume hosting with signed preview & download links |
+| 🎨 **Frontend & UI** | **Streamlit**, Custom CSS | Multi-page web app with responsive Recruiter & Candidate workflows |
 
 ---
 
-## Tech Stack
+## ✨ Key Features
 
-- **Frontend / Web App:** Streamlit
-- **AI / LLM:** Google Gemini (`google-genai`, `langchain-google-genai`, `langchain`)
-- **Database & Storage:** Supabase (PostgreSQL + Private Storage bucket `resumes`)
-- **Document Parsing:** PyMuPDF (`pymupdf`), `python-docx`
-- **Data & Visualization:** Pandas, Plotly, Altair, Matplotlib
+* ⚡ **Automated Resume Parsing** — Extracts structured text from `.pdf` and `.docx` resumes instantly.
+* 🎯 **AI ATS Match Scoring** — Evaluates candidate resumes against job descriptions and assigns a match score with clear reasoning.
+* 🔍 **Skill-Gap Analysis** — Highlights matched skills and missing requirements for each applicant.
+* 🤝 **Smart Job Recommendations** — Matches candidates to the most relevant open roles based on their uploaded resume.
+* 📅 **End-to-End Hiring Workflow** — Includes candidate shortlisting, interview scheduling, and automated email notifications.
+* 🔒 **Cloud Storage & Security** — Stores resumes securely in Supabase Private Storage with signed preview/download links.
 
 ---
 
-## Project Structure
+## 🌐 Live Demo
+- Deployed on **Streamlit Community Cloud** — **[HireFlow AI Live App](https://hireflow-ai-project.streamlit.app/)**
+
+---
+
+## 📁 Project Structure
 
 ```text
 HireFlow-AI/
@@ -83,7 +94,7 @@ HireFlow-AI/
 
 ---
 
-## Getting Started (Local Setup)
+## 🚀 Getting Started (Local Setup)
 
 ### 1. Clone the repository
 ```bash
@@ -131,11 +142,11 @@ Open **`http://localhost:8501`** in your browser.
 
 ---
 
-## Deploying to Streamlit Community Cloud
+## ☁️ Deploying to Streamlit Community Cloud
 
 1. Push this repository to GitHub.
 2. Visit [share.streamlit.io](https://share.streamlit.io/) and click **Create app**.
-3. Select repository **`gitrepo`**, branch **`main`**, and main file **`app.py`** (Python **3.12** recommended).
+3. Select repository **`erum-codes-AI/HireFlow-AI`**, branch **`main`**, and main file **`app.py`** (Python **3.12** recommended).
 4. Under **Advanced settings → Secrets**, paste:
    ```toml
    GOOGLE_API_KEY = "your_google_gemini_api_key"
@@ -146,7 +157,7 @@ Open **`http://localhost:8501`** in your browser.
 
 ---
 
-## Disclaimer
+## ⚠️ Disclaimer
 
 Automated skill-fit labels and AI evaluations are estimates designed to assist candidates and recruiters. They do not guarantee shortlisting, interviews, or job offers.
 
