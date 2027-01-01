@@ -59,7 +59,7 @@ To solve this, we engineered an LLM-powered ATS built with two dedicated portals
 
 ---
 
-## 📁 Project Structure
+## 📁 Project Structure 
 
 ```text
 HireFlow-AI/
