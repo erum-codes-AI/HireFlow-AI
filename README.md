@@ -1,7 +1,7 @@
 <div align="center">
 
 # 🚀 HireFlow AI
-### Intelligent Applicant Tracking System (ATS) & Smart Job Portal
+### Intelligent Applicant Tracking System (ATS) & Smart Job Portal 
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
