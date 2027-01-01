@@ -53,6 +53,7 @@ st.markdown("""
     .badge-shortlisted { background: #dcfce7; color: #166534; }
     .badge-review { background: #fef3c7; color: #92400e; }
     .badge-rejected { background: #fee2e2; color: #991b1b; }
+    .badge-new { background: #dbeafe; color: #1d4ed8; }
     .score-pill {
         display: inline-block;
         padding: 0.25rem 0.7rem;
@@ -98,6 +99,12 @@ def status_badge_html(status):
     elif status == "Manual Review":
         return '<span class="badge badge-review">🟡 Manual Review</span>'
     return '<span class="badge badge-rejected">❌ Rejected</span>'
+
+
+def new_badge_html(is_new):
+    if is_new:
+        return '<span class="badge badge-new">🆕 NEW</span>'
+    return ""
 
 
 def score_pill_html(score):
@@ -456,6 +463,7 @@ def render_candidate_list(candidates_to_show, job_map, active_job_title=None, sh
         email = cand.get("email") or "No email"
         score = int(cand.get("score") or 0)
         status = cand.get("recommendation") or "Rejected"
+        is_new = cand.get("is_reviewed", 1) == 0
         cand_job_id = cand.get("job_id")
         cand_job_title = (
             job_map[cand_job_id][1]
@@ -469,7 +477,7 @@ def render_candidate_list(candidates_to_show, job_map, active_job_title=None, sh
             with c1:
                 rank_label = f"#{rank}" if sort_by == "Highest Score" else f"ID {cand_id}"
                 st.markdown(
-                    f"**{rank_label} &nbsp; {name}** &nbsp; {status_badge_html(status)}",
+                    f"**{rank_label} &nbsp; {name}** &nbsp; {new_badge_html(is_new)}{status_badge_html(status)}",
                     unsafe_allow_html=True,
                 )
                 meta_parts = [f"📧 {email}"]
@@ -496,7 +504,7 @@ def render_candidate_list(candidates_to_show, job_map, active_job_title=None, sh
                     st.rerun()
 
                 if st.button("View Full Analysis", key=f"view_cand_{cand_id}", use_container_width=True):
-                    if cand.get("is_reviewed", 1) == 0:
+                    if is_new:
                         mark_candidate_reviewed(cand_id)
                     show_candidate_modal(cand, cand_job_title)
 
